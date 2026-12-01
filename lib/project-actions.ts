@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { insertProject, removeProject, saveProject } from "@/lib/projects-db";
+import { requireOwnerSession } from "@/lib/owner-session";
 
 const projectFormSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters."),
@@ -57,19 +58,23 @@ async function submitProject(formData: FormData, id?: number): Promise<ProjectFo
 
   if (!saved) notFound();
   revalidatePath("/projects", "layout");
-  redirect("/projects");
+  revalidatePath("/dashboard/projects");
+  redirect("/dashboard/projects");
 }
 
 export async function createProject(_previous: ProjectFormState, formData: FormData) {
+  await requireOwnerSession();
   return submitProject(formData);
 }
 
 export async function updateProject(id: number, _previous: ProjectFormState, formData: FormData) {
+  await requireOwnerSession();
   if (!Number.isSafeInteger(id) || id < 1) notFound();
   return submitProject(formData, id);
 }
 
 export async function deleteProject(id: number) {
+  await requireOwnerSession();
   if (!Number.isSafeInteger(id) || id < 1) notFound();
 
   let removed: boolean;
@@ -82,5 +87,6 @@ export async function deleteProject(id: number) {
 
   if (!removed) notFound();
   revalidatePath("/projects", "layout");
-  redirect("/projects");
+  revalidatePath("/dashboard/projects");
+  redirect("/dashboard/projects");
 }

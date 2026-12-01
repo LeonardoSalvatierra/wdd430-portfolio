@@ -10,16 +10,21 @@ const links = [
   { href: "/projects", label: "Projects" },
 ];
 
-export default function NavLinks() {
+export default function NavLinks({ signedIn }: { signedIn: boolean }) {
   const pathname = usePathname();
+  const accountLink = signedIn
+    ? { href: "/dashboard", label: "Dashboard" }
+    : { href: "/login", label: "Sign in" };
+  const visibleLinks = [...links, accountLink];
 
   return (
     <ul className="flex flex-wrap gap-4 sm:gap-6">
-      {links.map(({ href, label }) => {
+      {visibleLinks.map(({ href, label }) => {
         const isCurrentPage = pathname === href;
         const isActive =
           isCurrentPage ||
-          (href === "/projects" && pathname.startsWith("/projects/"));
+          (href === "/projects" && pathname.startsWith("/projects/")) ||
+          (href === "/dashboard" && pathname.startsWith("/dashboard/"));
 
         return (
           <li key={href}>

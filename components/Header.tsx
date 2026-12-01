@@ -1,5 +1,11 @@
 import { Suspense } from "react";
+import { getSignedInOwner } from "@/lib/owner-session";
 import NavLinks from "./NavLinks";
+
+async function SessionNavLinks() {
+  const owner = await getSignedInOwner();
+  return <NavLinks signedIn={Boolean(owner)} />;
+}
 
 export default function Header() {
   return (
@@ -10,8 +16,8 @@ export default function Header() {
       >
         <p className="text-xl font-bold">Leonardo Salvatierra</p>
 
-        <Suspense>
-          <NavLinks />
+        <Suspense fallback={null}>
+          <SessionNavLinks />
         </Suspense>
       </nav>
     </header>

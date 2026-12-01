@@ -1,41 +1,17 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { connection } from "next/server";
-import { notFound } from "next/navigation";
-import { updateProject } from "@/lib/project-actions";
-import { getProjectById } from "@/lib/projects-db";
-import ProjectForm from "../../project-form";
 
-async function EditProject({ params }: { params: Promise<{ id: string }> }) {
-  await connection();
+type Props = { params: Promise<{ id: string }> };
+
+async function EditProjectRedirect({ params }: Props) {
   const { id } = await params;
-  const projectId = Number(id);
-  if (!/^\d+$/.test(id) || !Number.isSafeInteger(projectId) || projectId < 1) notFound();
-
-  const project = getProjectById(projectId);
-  if (!project) notFound();
-
-  return (
-    <>
-      <h2 className="mb-6 text-2xl font-bold">Edit project</h2>
-      <ProjectForm
-        action={updateProject.bind(null, project.id)}
-        submitLabel="Save changes"
-        initialValues={{
-          title: project.title,
-          description: project.description,
-          technologies: project.technologies.join(", "),
-          type: project.type,
-          yearCompleted: project.yearCompleted?.toString() ?? "",
-        }}
-      />
-    </>
-  );
+  return redirect(`/dashboard/projects/${encodeURIComponent(id)}/edit`);
 }
 
-export default function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
+export default function LegacyEditProjectPage({ params }: Props) {
   return (
-    <Suspense fallback={<p role="status">Loading project.</p>}>
-      <EditProject params={params} />
+    <Suspense fallback={<p role="status">Opening project editor…</p>}>
+      <EditProjectRedirect params={params} />
     </Suspense>
   );
 }

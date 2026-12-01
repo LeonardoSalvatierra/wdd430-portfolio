@@ -146,4 +146,17 @@ Live endpoint: https://wdd430-portfolio-weld-omega.vercel.app/api/hello
 
 The application is deployed on Vercel from the GitHub repository.
 
-The Vercel project uses the Next.js preset and the repository root (`./`) as its Root Directory. No environment variables are required for this version.
+The Vercel project uses the Next.js preset and the repository root (`./`) as its Root Directory.
+
+## Portfolio owner access
+
+For local sign-in, set `AUTH_SECRET`, `PORTFOLIO_OWNER_EMAIL`, and
+`PORTFOLIO_OWNER_PASSWORD_HASH` in the ignored `.env.local` file.
+Use a random session secret and a bcrypt hash of the owner's password. Escape
+literal dollar signs in the hash as `\$` in Next.js dotenv files.
+For a local production run with `npm start`, also set
+`AUTH_URL=http://localhost:3000` (or use the port you start the server on).
+
+Use **Sign in** in the navigation, then open **Manage projects** from the
+dashboard. Public project pages are read-only. The local SQLite database
+requires persistent storage for project changes to survive a deployment.

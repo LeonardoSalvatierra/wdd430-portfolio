@@ -4,10 +4,22 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+const siteTitle = "Leonardo Salvatierra | Portfolio";
+const siteDescription =
+  "Web development portfolio of Leonardo Salvatierra, featuring projects and technical skills.";
+
 export const metadata: Metadata = {
-  title: "Leonardo Salvatierra | Portfolio",
-  description:
-    "Web development portfolio of Leonardo Salvatierra, featuring projects and technical skills.",
+  metadataBase: new URL("https://wdd430-portfolio-weld-omega.vercel.app"),
+  title: {
+    default: siteTitle,
+    template: "%s | Leonardo Salvatierra",
+  },
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

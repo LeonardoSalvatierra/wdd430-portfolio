@@ -1,11 +1,5 @@
-import { createProject } from "@/lib/project-actions";
-import ProjectForm from "../project-form";
+import { redirect } from "next/navigation";
 
-export default function CreateProjectPage() {
-  return (
-    <>
-      <h2 className="mb-6 text-2xl font-bold">Create project</h2>
-      <ProjectForm action={createProject} submitLabel="Create project" />
-    </>
-  );
+export default function LegacyCreateProjectPage() {
+  return redirect("/dashboard/projects/new");
 }

@@ -100,6 +100,13 @@ export function getProjectById(id: number): Project | null {
   return row ? toProject(row) : null;
 }
 
+export function getProjectByRouteId(value: string): Project | null {
+  const id = Number(value);
+  if (!/^\d+$/.test(value) || !Number.isSafeInteger(id) || id < 1) return null;
+
+  return getProjectById(id);
+}
+
 export function insertProject(project: ProjectInput) {
   getDatabase().prepare(`
     INSERT INTO projects (title, description, type, technologies, year_completed)
